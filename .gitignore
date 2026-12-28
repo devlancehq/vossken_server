@@ -1,0 +1,27 @@
+# build output
+/bin/
+/dist/
+*.test
+*.out
+coverage.*
+
+# local data, keys and databases (never commit)
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.pem
+*.key
+*.crt
+.env
+.env.*
+
+# local multi-repo workspace (never commit)
+go.work
+go.work.sum
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

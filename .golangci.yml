@@ -1,0 +1,39 @@
+version: "2"
+
+run:
+  tests: true
+
+linters:
+  default: standard # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - gosec
+    - errorlint
+    - misspell
+    - unconvert
+    - copyloopvar
+    - nolintlint
+  settings:
+    errcheck:
+      exclude-functions:
+        # `defer rows.Close()` / `defer tx.Rollback()` (a no-op after Commit): the real
+        # errors come from rows.Err() and tx.Commit(), which are checked.
+        - (*database/sql.Rows).Close
+        - (*database/sql.Tx).Rollback
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [gosec, errcheck]
+      # Operator output of the CLI: a failed write to stdout has nowhere else to go.
+      - path: ^cmd/
+        text: "Error return value of `fmt.Fprint"
+        linters: [errcheck]
+      # The data dir and certificate paths are the operator's configuration, not network input.
+      - path: ^(store/sqlite|tlsutil)/
+        text: "G304"
+        linters: [gosec]
+
+formatters:
+  enable: [gofmt]

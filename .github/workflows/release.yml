@@ -1,0 +1,67 @@
+# Runs only for version tags. Publishes the image on ghcr.io and a GitHub release with the programs.
+#   v1.2.0         a release, the commit must be on main. The image also becomes "latest"
+#   v1.2.0-beta.1  a pre-release, the commit must be on alpha. "latest" stays as it is
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Check the tag
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      prerelease: ${{ steps.tag.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: tag
+        run: ./scripts/check-tag.sh "$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: version
+    uses: ./.github/workflows/checks.yml
+
+  publish:
+    name: Publish
+    needs: [version, checks]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # creates the release
+      packages: write # uploads the image
+    env:
+      IMAGE: ghcr.io/devlancehq/vossken-server
+      PRERELEASE: ${{ needs.version.outputs.prerelease }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build the programs
+        run: |
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          make release-files VERSION="${GITHUB_REF_NAME#v}"
+      - name: Upload the image
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use
+          tags="-t $IMAGE:$VERSION"
+          if [ "$PRERELEASE" = false ]; then tags="$tags -t $IMAGE:latest"; fi
+          make image VERSION="$VERSION" IMAGE_TAGS="$tags" IMAGE_FLAGS=--push
+      - name: Create the release
+        run: |
+          args=(--verify-tag --generate-notes --title "$GITHUB_REF_NAME")
+          if [ "$PRERELEASE" = true ]; then args+=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" "${args[@]}" dist/release/* LICENSE THIRD_PARTY_LICENSES

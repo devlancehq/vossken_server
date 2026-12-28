@@ -1,0 +1,6 @@
+*
+!dist/linux_amd64/vossken
+!dist/linux_arm64/vossken
+!dist/rootfs/data
+!LICENSE
+!THIRD_PARTY_LICENSES

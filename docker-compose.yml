@@ -1,0 +1,21 @@
+# Vossken server: example for `docker compose up -d`.
+# Only VOSSKEN_ORIGIN is required: the address the apps use to reach this server.
+# Then: `docker compose logs vossken` → pin + setup link with the first invite.
+services:
+  vossken:
+    image: ghcr.io/devlancehq/vossken-server:0.1.0-beta.1
+    restart: unless-stopped
+    ports:
+      - "8443:8443"
+    volumes:
+      - vossken-data:/data
+    environment:
+      VOSSKEN_ORIGIN: https://vault.example.com:8443
+      # Optional (defaults shown):
+      # VOSSKEN_SIGNUP: invite             # or closed
+      # VOSSKEN_MAX_VAULT_BYTES: 100MiB
+      # VOSSKEN_TLS_CERT: /data/cert.pem   # own certificate: keep the key on renewal,
+      # VOSSKEN_TLS_KEY: /data/key.pem     # or the pin in the apps no longer matches
+
+volumes:
+  vossken-data:
