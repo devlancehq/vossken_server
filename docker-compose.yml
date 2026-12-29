@@ -3,7 +3,7 @@
 # Then: `docker compose logs vossken` → pin + setup link with the first invite.
 services:
   vossken:
-    image: ghcr.io/devlancehq/vossken-server:0.1.0-beta.1
+    image: ghcr.io/devlancehq/vossken-server:1.0.0
     restart: unless-stopped
     ports:
       - "8443:8443"

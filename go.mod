@@ -5,7 +5,7 @@ go 1.26.1
 toolchain go1.26.12
 
 require (
-	github.com/devlancehq/vossken_core v0.1.0-beta.1
+	github.com/devlancehq/vossken_core v1.0.0
 	modernc.org/sqlite v1.64.0
 	rsc.io/qr v0.2.0
 )

@@ -8,7 +8,7 @@ everything you may need later. If you only want to know what the server is, read
 setting you have to choose, the address of your server.
 
 > [!NOTE]
-> Vossken is still in beta. This guide uses version `0.1.0-beta.1`. If there is a newer one under
+> This guide uses version `1.0.0`. If there is a newer one under
 > [Releases](https://github.com/devlancehq/vossken_server/releases), use that number instead.
 
 **On this page**
@@ -35,7 +35,7 @@ Replace `vault.example.com` with your address:
 ```sh
 docker volume create vossken-data
 docker run -d --name vossken --restart unless-stopped -p 8443:8443 -v vossken-data:/data \
-  -e VOSSKEN_ORIGIN=https://vault.example.com:8443 ghcr.io/devlancehq/vossken-server:0.1.0-beta.1
+  -e VOSSKEN_ORIGIN=https://vault.example.com:8443 ghcr.io/devlancehq/vossken-server:1.0.0
 ```
 
 Docker downloads the image by itself. It works on amd64 (Intel and AMD) and arm64 machines. GitHub builds it from the
@@ -101,7 +101,7 @@ If you prefer Docker Compose, use this. The same file is in the repository as
 ```yaml
 services:
   vossken:
-    image: ghcr.io/devlancehq/vossken-server:0.1.0-beta.1
+    image: ghcr.io/devlancehq/vossken-server:1.0.0
     restart: unless-stopped
     ports:
       - "8443:8443"
@@ -294,20 +294,20 @@ You don't have to trust our image. You can build the same server from the code. 
 [Go](https://go.dev/dl/), Docker, Git and `make`:
 
 ```sh
-git clone --branch v0.1.0-beta.1 https://github.com/devlancehq/vossken_server.git
+git clone --branch v1.0.0 https://github.com/devlancehq/vossken_server.git
 cd vossken_server
 make image-local
 ```
 
-Then write `vossken-server:latest` wherever this guide says `ghcr.io/devlancehq/vossken-server:0.1.0-beta.1`.
+Then write `vossken-server:latest` wherever this guide says `ghcr.io/devlancehq/vossken-server:1.0.0`.
 
 ## Without Docker
 
 The server is a single program. For Linux, you can download it. Use `arm64` instead of `amd64` on an ARM machine:
 
 ```sh
-curl -fLO https://github.com/devlancehq/vossken_server/releases/download/v0.1.0-beta.1/vossken-linux-amd64
-curl -fLO https://github.com/devlancehq/vossken_server/releases/download/v0.1.0-beta.1/SHA256SUMS
+curl -fLO https://github.com/devlancehq/vossken_server/releases/download/v1.0.0/vossken-linux-amd64
+curl -fLO https://github.com/devlancehq/vossken_server/releases/download/v1.0.0/SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
 sudo install -m 755 vossken-linux-amd64 /usr/local/bin/vossken
 ```

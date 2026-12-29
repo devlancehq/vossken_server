@@ -85,7 +85,7 @@ docker volume create vossken-data
 docker run -d --name vossken --restart unless-stopped \
   -p 8443:8443 -v vossken-data:/data \
   -e VOSSKEN_ORIGIN=https://vault.example.com:8443 \
-  ghcr.io/devlancehq/vossken-server:0.1.0-beta.1
+  ghcr.io/devlancehq/vossken-server:1.0.0
 ```
 
 The address has to be exactly the one your devices will use.
