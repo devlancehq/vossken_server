@@ -4,10 +4,6 @@ Vossken protects people's passwords. If you found a weakness, we want to know ab
 thank you for telling us. This page explains how to report it and what happens then. It is the
 same for the app, the core and the server.
 
-> [!WARNING]
-> Vossken is still being built, and no outside expert has checked its security so far. Please don't
-> use it for your real passwords yet.
-
 ## Report a problem
 
 **Please don't write about it in public.** No issue, no pull request, no post. Otherwise attackers

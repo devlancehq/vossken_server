@@ -17,10 +17,6 @@
   <a href="#for-developers">For developers</a>
 </p>
 
-> [!WARNING]
-> Vossken is still being built, and no outside expert has checked its security so
-> far. Please don't use it for your real passwords yet.
-
 ## What is this?
 
 [Vossken](https://github.com/devlancehq/vossken_app) is a password manager for
